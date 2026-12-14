@@ -22,6 +22,12 @@ export const monitor: Monitor | null =
           /(chrome|moz|safari(-web)?)-extension:\/\//,
           // A benign layout notification some browsers surface as an error.
           /ResizeObserver loop/,
+          // Wallet extensions (MetaMask & co.) poking window.ethereum.
+          /window\.ethereum/,
+          // Cross-origin script errors: the browser hides message and stack.
+          /^(Uncaught )?Script error\.?$/,
+          // Android WebView bridge torn down while the page is still running.
+          /Java object is gone/,
         ],
       })
     : null;
